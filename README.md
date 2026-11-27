@@ -2,7 +2,7 @@
 
 **Projeto P / PChecker — versão inicial de estrutura e catálogo de requisitos**
 
-Este repositório adapta a base `Secure-Authentication-Checker` para o domínio de segurança cibernética de sistemas distribuídos. O domínio de robótica/manufatura foi removido: os elementos centrais agora são identidades, serviços, servidores, sessões, canais de comunicação, recursos protegidos, políticas e trilhas de auditoria.
+Este repositório adapta a base `Secure-Authentication-Checker` para o domínio de segurança cibernética de sistemas distribuídos. 
 
 ## Escopo
 
@@ -68,12 +68,6 @@ O script executa os test cases declarados em `PTst/TestScript.p`. A opção `-s 
 
 Para cada experimento, registre comando exato, versões das ferramentas, semente/número de schedules, resultado e rastros em `PCheckerOutput/BugFinding/`. Não escreva “o sistema é seguro” apenas porque nenhum bug foi encontrado em uma quantidade finita de schedules. Prefira “nenhuma violação foi encontrada nos N schedules explorados, sob o modelo e as hipóteses descritas”.
 
-## Limitações
-
-- Não implementa servidor real, protocolo de rede, banco de dados ou criptografia de produção.
-- Eventos de autenticação/MFA e decisões de política são abstrações formais.
-- Os 100 requisitos ainda precisam ser formalizados individualmente ou agrupados com justificativa de cobertura.
-- Compilação e execução precisam ser confirmadas no ambiente local com a versão instalada do P.
 
 ## Plano recomendado
 
