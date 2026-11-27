@@ -1,0 +1,24 @@
+// Abstract events for a distributed security system.
+event eSubmitValidCredentials;
+event eSubmitInvalidCredentials;
+event eSubmitValidMFA;
+event eSubmitInvalidMFA;
+event eRequestApplicationResource;
+event eRequestDatabaseResource;
+event eSessionEnded;
+event eRevokeSession;
+event eAccountLocked;
+event eCredentialsAccepted;
+event eCredentialRejected;
+event eMFAAccepted;
+event eMFARejected;
+event eAuthenticationRejected;
+event eAccessGranted;
+event eAccessDenied;
+event eSessionCreated;
+event eSessionRevoked;
+event eResourceAccessGranted;
+event eResourceAccessDenied;
+event ePolicyViolation;
+event eServiceAuthenticated;
+event eAuditRecorded;

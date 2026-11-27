@@ -1,0 +1,105 @@
+Total event coverage: 24.1%
+===========================
+Monitor: AccountLockoutPersistenceSafety
+========================================
+Event coverage: 100.0%
+
+	State: Init
+		State event coverage: 100.0%
+		Events received: eAccountLocked, eAuthenticationRejected, eCredentialRejected, eCredentialsAccepted
+		Previous states: Init
+		Next states: Init
+
+Monitor: AccountLockoutSafety
+=============================
+Event coverage: 50.0%
+
+	State: Init
+		State event coverage: 50.0%
+		Events received: eAccountLocked
+		Events not covered: eAccessGranted
+		Previous states: Init
+		Next states: Init
+
+Monitor: AuthenticationSafety
+=============================
+Event coverage: 25.0%
+
+	State: Init
+		State event coverage: 25.0%
+		Events received: eCredentialsAccepted
+		Events not covered: eAccessGranted, eMFAAccepted, eSessionRevoked
+		Previous states: Init
+		Next states: Init
+
+Monitor: AuthorizationSafety
+============================
+Event coverage: 0.0%
+
+	State: Init is uncovered
+		Events not covered: eAccessDenied, eAccessGranted, eResourceAccessGranted
+
+Monitor: CredentialLifecycleSafety
+==================================
+Event coverage: 100.0%
+
+	State: Init
+		State event coverage: 100.0%
+		Events received: eAccountLocked, eCredentialRejected, eCredentialsAccepted
+		Previous states: Init
+		Next states: Init
+
+Monitor: RevocationSafety
+=========================
+Event coverage: 0.0%
+
+	State: Init is uncovered
+		Events not covered: eAccessGranted, eSessionCreated, eSessionRevoked
+
+StateMachine: SecurityGateway
+=============================
+Event coverage: 12.5%
+
+	State: Init
+		State has no expected events, so coverage is 100%
+		Next states: WaitingCredentials
+
+	State: WaitingCredentials
+		State event coverage: 25.0%
+		Events received: eSubmitInvalidCredentials, eSubmitValidCredentials
+		Events not covered: eRequestApplicationResource, eRequestDatabaseResource, eRevokeSession, eSessionEnded, eSubmitInvalidMFA, eSubmitValidMFA
+		Previous states: Denied, Init
+		Next states: WaitingMFA
+
+	State: WaitingMFA
+		State event coverage: 12.5%
+		Events received: eSubmitInvalidMFA
+		Events not covered: eRequestApplicationResource, eRequestDatabaseResource, eRevokeSession, eSessionEnded, eSubmitInvalidCredentials, eSubmitValidCredentials, eSubmitValidMFA
+		Previous states: WaitingCredentials
+		Next states: Denied
+
+	State: Authenticated is uncovered
+		Events not covered: eRequestApplicationResource, eRequestDatabaseResource, eRevokeSession, eSessionEnded, eSubmitInvalidCredentials, eSubmitInvalidMFA, eSubmitValidCredentials, eSubmitValidMFA
+
+	State: Denied
+		State event coverage: 12.5%
+		Events received: eSessionEnded
+		Events not covered: eRequestApplicationResource, eRequestDatabaseResource, eRevokeSession, eSubmitInvalidCredentials, eSubmitInvalidMFA, eSubmitValidCredentials, eSubmitValidMFA
+		Previous states: WaitingMFA
+		Next states: WaitingCredentials
+
+Monitor: SessionSafety
+======================
+Event coverage: 0.0%
+
+	State: Init is uncovered
+		Events not covered: eAccessGranted, eSessionCreated, eSessionRevoked
+
+StateMachine: TestAccountLockoutPersistence
+===========================================
+Event coverage: 100.0%
+
+	State: Init
+		State has no expected events, so coverage is 100%
+		Events sent: eSessionEnded, eSubmitInvalidCredentials, eSubmitInvalidMFA, eSubmitValidCredentials
+

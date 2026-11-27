@@ -1,0 +1,104 @@
+# Matriz de 100 cenários de teste
+
+Os cenários abaixo são especificações de teste. A implementação P correspondente será adicionada por incremento.
+
+- [ ] **TS001 / SEC001 — Autenticação:** Enviar credenciais inválidas e solicitar sessão. **Esperado:** A sessão permanece não autenticada.
+- [ ] **TS002 / SEC002 — Autenticação:** Enviar senha válida sem apresentar MFA e solicitar recurso protegido. **Esperado:** Acesso negado.
+- [ ] **TS003 / SEC003 — Autenticação:** Enviar senha válida seguida de código MFA inválido. **Esperado:** Autenticação rejeitada.
+- [ ] **TS004 / SEC004 — Autenticação:** Executar tentativas inválidas até ultrapassar o limite. **Esperado:** Conta bloqueada e acesso negado.
+- [ ] **TS005 / SEC005 — Autenticação:** Intercalar falhas e autenticação válida. **Esperado:** Contador segue a política definida.
+- [ ] **TS006 / SEC006 — Autenticação:** Reenviar o mesmo desafio após autenticação concluída. **Esperado:** Replay rejeitado.
+- [ ] **TS007 / SEC007 — Autenticação:** Aguardar expiração lógica e enviar resposta correta ao desafio antigo. **Esperado:** Autenticação rejeitada.
+- [ ] **TS008 / SEC008 — Autenticação:** Tentar trocar o identificador do usuário durante uma sessão. **Esperado:** Identidade não é alterada.
+- [ ] **TS009 / SEC009 — Autenticação:** Solicitar recuperação sem apresentar prova válida. **Esperado:** Recuperação negada.
+- [ ] **TS010 / SEC010 — Autenticação:** Comparar respostas para usuário existente e inexistente. **Esperado:** Respostas observáveis equivalentes.
+- [ ] **TS011 / SEC011 — Autorização:** Solicitar operação sem regra de permissão. **Esperado:** Acesso negado.
+- [ ] **TS012 / SEC012 — Autorização:** Usuário comum solicita operação administrativa. **Esperado:** Operação negada.
+- [ ] **TS013 / SEC013 — Autorização:** Atribuir simultaneamente papéis conflitantes. **Esperado:** A segunda atribuição é rejeitada.
+- [ ] **TS014 / SEC014 — Autorização:** Autenticar uma vez e enviar operação sem autorização correspondente. **Esperado:** Operação negada.
+- [ ] **TS015 / SEC015 — Autorização:** Alterar tenant/resourceId na requisição. **Esperado:** Acesso cross-tenant negado.
+- [ ] **TS016 / SEC016 — Autorização:** Serviço não autorizado chama endpoint interno. **Esperado:** Chamada rejeitada.
+- [ ] **TS017 / SEC017 — Autorização:** Solicitar privilégio elevado sem aprovação. **Esperado:** Elevação negada.
+- [ ] **TS018 / SEC018 — Autorização:** Revogar papel e repetir operação. **Esperado:** Operação negada.
+- [ ] **TS019 / SEC019 — Autorização:** Submeter política sem assinatura/validação. **Esperado:** Política rejeitada.
+- [ ] **TS020 / SEC020 — Autorização:** Criar regras conflitantes allow/deny. **Esperado:** Regra de negação prevalece conforme política.
+- [ ] **TS021 / SEC021 — Identidades e privilégios:** Registrar duas identidades com o mesmo identificador. **Esperado:** Duplicidade rejeitada.
+- [ ] **TS022 / SEC022 — Identidades e privilégios:** Desabilitar conta e tentar autenticar. **Esperado:** Autenticação negada.
+- [ ] **TS023 / SEC023 — Identidades e privilégios:** Remover principal com sessão ativa e solicitar nova operação. **Esperado:** Operação negada.
+- [ ] **TS024 / SEC024 — Identidades e privilégios:** Executar mudança crítica sem aprovação. **Esperado:** Mudança não é aplicada.
+- [ ] **TS025 / SEC025 — Identidades e privilégios:** Mesmo usuário solicita e aprova a operação. **Esperado:** Operação rejeitada.
+- [ ] **TS026 / SEC026 — Identidades e privilégios:** Usar privilégio após expiração. **Esperado:** Acesso negado.
+- [ ] **TS027 / SEC027 — Identidades e privilégios:** Tentar usar credencial privilegiada em contexto não autorizado. **Esperado:** Uso negado.
+- [ ] **TS028 / SEC028 — Identidades e privilégios:** Ativar conta de serviço sem registro. **Esperado:** Ativação negada.
+- [ ] **TS029 / SEC029 — Identidades e privilégios:** Autenticar serviço com segredo expirado. **Esperado:** Autenticação negada.
+- [ ] **TS030 / SEC030 — Identidades e privilégios:** Suspender identidade comprometida e reutilizar sessão. **Esperado:** Sessão rejeitada.
+- [ ] **TS031 / SEC031 — Sessões:** Pedir criação de sessão sem autenticação. **Esperado:** Sessão não criada.
+- [ ] **TS032 / SEC032 — Sessões:** Avançar relógio além do timeout e reutilizar sessão. **Esperado:** Sessão rejeitada.
+- [ ] **TS033 / SEC033 — Sessões:** Encerrar sessão e repetir requisição. **Esperado:** Acesso negado.
+- [ ] **TS034 / SEC034 — Sessões:** Revogar token/sessão e reutilizar identificador. **Esperado:** Acesso negado.
+- [ ] **TS035 / SEC035 — Sessões:** Tentar reutilizar identificador anterior. **Esperado:** Identificador antigo rejeitado.
+- [ ] **TS036 / SEC036 — Sessões:** Fixar ID pré-login e autenticar. **Esperado:** Novo ID é emitido.
+- [ ] **TS037 / SEC037 — Sessões:** Abrir sessões acima do limite. **Esperado:** Sessão excedente negada ou anterior encerrada.
+- [ ] **TS038 / SEC038 — Sessões:** Reutilizar sessão em contexto incompatível. **Esperado:** Sessão bloqueada ou revalidada.
+- [ ] **TS039 / SEC039 — Sessões:** Trocar userId no contexto de sessão. **Esperado:** A operação é negada.
+- [ ] **TS040 / SEC040 — Sessões:** Alterar token ou usar token expirado. **Esperado:** Acesso negado.
+- [ ] **TS041 / SEC041 — Servidores e serviços:** Servidor desconhecido chama serviço interno. **Esperado:** Conexão lógica recusada.
+- [ ] **TS042 / SEC042 — Servidores e serviços:** Aplicação tenta acessar banco sem permissão. **Esperado:** Acesso negado.
+- [ ] **TS043 / SEC043 — Servidores e serviços:** Cliente externo tenta conexão direta. **Esperado:** Conexão negada.
+- [ ] **TS044 / SEC044 — Servidores e serviços:** Serviço de leitura tenta executar escrita. **Esperado:** Operação negada.
+- [ ] **TS045 / SEC045 — Servidores e serviços:** Alterar configuração sem validação. **Esperado:** Inicialização segura falha/recusa configuração.
+- [ ] **TS046 / SEC046 — Servidores e serviços:** Enviar requisição durante bootstrap incompleto. **Esperado:** Requisição rejeitada.
+- [ ] **TS047 / SEC047 — Servidores e serviços:** Marcar servidor comprometido e enviar requisição. **Esperado:** Tráfego não é encaminhado.
+- [ ] **TS048 / SEC048 — Servidores e serviços:** Promover nó desconhecido. **Esperado:** Failover negado.
+- [ ] **TS049 / SEC049 — Servidores e serviços:** Enviar requisição a nó com política revogada. **Esperado:** Nó bloqueia ou sincroniza antes de servir.
+- [ ] **TS050 / SEC050 — Servidores e serviços:** Iniciar shutdown e enviar nova operação. **Esperado:** Operação rejeitada.
+- [ ] **TS051 / SEC051 — Comunicação distribuída:** Enviar mensagem de peer não autenticado. **Esperado:** Mensagem rejeitada.
+- [ ] **TS052 / SEC052 — Comunicação distribuída:** Modificar payload após geração do autenticador. **Esperado:** Mensagem rejeitada.
+- [ ] **TS053 / SEC053 — Comunicação distribuída:** Reenviar mensagem com nonce já consumido. **Esperado:** Replay rejeitado.
+- [ ] **TS054 / SEC054 — Comunicação distribuída:** Enviar mensagem com timestamp vencido. **Esperado:** Mensagem rejeitada.
+- [ ] **TS055 / SEC055 — Comunicação distribuída:** Enviar dado sensível em canal inseguro. **Esperado:** Transmissão bloqueada.
+- [ ] **TS056 / SEC056 — Comunicação distribuída:** Falsificar remetente. **Esperado:** Mensagem rejeitada.
+- [ ] **TS057 / SEC057 — Comunicação distribuída:** Inserir mensagem sem autenticação na fila. **Esperado:** Mensagem descartada/quarentenada.
+- [ ] **TS058 / SEC058 — Comunicação distribuída:** Entregar duas vezes a mesma operação. **Esperado:** Efeito ocorre no máximo uma vez.
+- [ ] **TS059 / SEC059 — Comunicação distribuída:** Simular timeout do autorizador. **Esperado:** Requisição negada.
+- [ ] **TS060 / SEC060 — Comunicação distribuída:** Particionar nós e solicitar operação protegida. **Esperado:** Operação bloqueada ou política segura aplicada.
+- [ ] **TS061 / SEC061 — Criptografia e segredos:** Configurar algoritmo proibido. **Esperado:** Configuração rejeitada.
+- [ ] **TS062 / SEC062 — Criptografia e segredos:** Componente comum solicita material de chave. **Esperado:** Solicitação negada.
+- [ ] **TS063 / SEC063 — Criptografia e segredos:** Assinar/autenticar com chave retirada. **Esperado:** Operação rejeitada.
+- [ ] **TS064 / SEC064 — Criptografia e segredos:** Conectar com certificado revogado. **Esperado:** Handshake lógico rejeitado.
+- [ ] **TS065 / SEC065 — Criptografia e segredos:** Usar certificado expirado ou ainda não válido. **Esperado:** Conexão rejeitada.
+- [ ] **TS066 / SEC066 — Criptografia e segredos:** Usar chave de teste em produção. **Esperado:** Operação rejeitada.
+- [ ] **TS067 / SEC067 — Criptografia e segredos:** Gerar log durante autenticação. **Esperado:** Log contém referência/redação, não segredo.
+- [ ] **TS068 / SEC068 — Criptografia e segredos:** Repetir nonce em operações distintas. **Esperado:** Monitor detecta violação.
+- [ ] **TS069 / SEC069 — Criptografia e segredos:** Inspecionar representação persistida abstrata. **Esperado:** Somente verificador derivado é armazenado.
+- [ ] **TS070 / SEC070 — Criptografia e segredos:** Aplicar pacote com assinatura inválida. **Esperado:** Atualização rejeitada.
+- [ ] **TS071 / SEC071 — Controle de acesso a recursos:** Solicitar recurso recém-criado sem ACL. **Esperado:** Acesso negado.
+- [ ] **TS072 / SEC072 — Controle de acesso a recursos:** Alterar identificador de objeto. **Esperado:** Acesso negado.
+- [ ] **TS073 / SEC073 — Controle de acesso a recursos:** Usuário com leitura tenta escrever. **Esperado:** Escrita negada.
+- [ ] **TS074 / SEC074 — Controle de acesso a recursos:** Solicitar operação durante bloqueio. **Esperado:** Operação negada.
+- [ ] **TS075 / SEC075 — Controle de acesso a recursos:** Solicitar liberação antes de confirmação. **Esperado:** Recurso permanece bloqueado.
+- [ ] **TS076 / SEC076 — Controle de acesso a recursos:** Intercalar revogação e requisição. **Esperado:** Operação posterior à revogação é negada.
+- [ ] **TS077 / SEC077 — Controle de acesso a recursos:** Alterar ACL entre check e use. **Esperado:** Uso bloqueado.
+- [ ] **TS078 / SEC078 — Controle de acesso a recursos:** Usar token limitado em endpoint administrativo. **Esperado:** Acesso negado.
+- [ ] **TS079 / SEC079 — Controle de acesso a recursos:** Usuário comum chama endpoint admin. **Esperado:** Acesso negado.
+- [ ] **TS080 / SEC080 — Controle de acesso a recursos:** Solicitar acesso emergencial sem justificativa. **Esperado:** Acesso negado ou escalonado para aprovação.
+- [ ] **TS081 / SEC081 — Auditoria e rastreabilidade:** Executar operação administrativa. **Esperado:** Evento de auditoria correspondente existe.
+- [ ] **TS082 / SEC082 — Auditoria e rastreabilidade:** Modificar evento armazenado. **Esperado:** Verificação de integridade falha.
+- [ ] **TS083 / SEC083 — Auditoria e rastreabilidade:** Entregar eventos fora de ordem. **Esperado:** Inconsistência detectada ou ordenação recuperada.
+- [ ] **TS084 / SEC084 — Auditoria e rastreabilidade:** Executar ação delegada. **Esperado:** Ator e executor ficam identificados.
+- [ ] **TS085 / SEC085 — Auditoria e rastreabilidade:** Executar autenticação e inspecionar log. **Esperado:** Segredos ausentes/redigidos.
+- [ ] **TS086 / SEC086 — Auditoria e rastreabilidade:** Indisponibilizar coletor e solicitar ação crítica. **Esperado:** Ação não é concluída.
+- [ ] **TS087 / SEC087 — Auditoria e rastreabilidade:** Solicitar expurgo antecipado. **Esperado:** Expurgo negado.
+- [ ] **TS088 / SEC088 — Auditoria e rastreabilidade:** Usuário comum consulta trilha protegida. **Esperado:** Consulta negada.
+- [ ] **TS089 / SEC089 — Auditoria e rastreabilidade:** Executar operação distribuída. **Esperado:** Eventos compartilham correlation ID.
+- [ ] **TS090 / SEC090 — Auditoria e rastreabilidade:** Disparar condição de violação. **Esperado:** Alerta emitido sem suprimir o evento original.
+- [ ] **TS091 / SEC091 — Disponibilidade e resposta a incidentes:** Enviar rajada acima do limite. **Esperado:** Requisições excedentes são limitadas.
+- [ ] **TS092 / SEC092 — Disponibilidade e resposta a incidentes:** Saturar fila de autenticação. **Esperado:** Controle mantém comportamento fail-closed.
+- [ ] **TS093 / SEC093 — Disponibilidade e resposta a incidentes:** Desligar serviço de política. **Esperado:** Acesso protegido negado.
+- [ ] **TS094 / SEC094 — Disponibilidade e resposta a incidentes:** Reiniciar serviço com sessões revogadas. **Esperado:** Sessões continuam revogadas.
+- [ ] **TS095 / SEC095 — Disponibilidade e resposta a incidentes:** Restaurar backup adulterado. **Esperado:** Restauração rejeitada.
+- [ ] **TS096 / SEC096 — Disponibilidade e resposta a incidentes:** Marcar serviço como comprometido. **Esperado:** Chamadas e credenciais do serviço são revogadas.
+- [ ] **TS097 / SEC097 — Disponibilidade e resposta a incidentes:** Enviar comando de quarentena duas vezes. **Esperado:** Estado final permanece contido.
+- [ ] **TS098 / SEC098 — Disponibilidade e resposta a incidentes:** Intercalar grant e revoke. **Esperado:** Estado final é revogado.
+- [ ] **TS099 / SEC099 — Disponibilidade e resposta a incidentes:** Solicitar retomada com check pendente. **Esperado:** Retomada bloqueada.
+- [ ] **TS100 / SEC100 — Disponibilidade e resposta a incidentes:** Confirmar incidente de segurança. **Esperado:** Notificação emitida e auditada.

@@ -1,0 +1,87 @@
+Total event coverage: 14.0%
+===========================
+Monitor: AccountLockoutSafety
+=============================
+Event coverage: 50.0%
+
+	State: Init
+		State event coverage: 50.0%
+		Events received: eAccountLocked
+		Events not covered: eAccessGranted
+		Previous states: Init
+		Next states: Init
+
+Monitor: AuthenticationSafety
+=============================
+Event coverage: 0.0%
+
+	State: Init is uncovered
+		Events not covered: eAccessGranted, eCredentialsAccepted, eMFAAccepted, eSessionRevoked
+
+Monitor: AuthorizationSafety
+============================
+Event coverage: 33.3%
+
+	State: Init
+		State event coverage: 33.3%
+		Events received: eAccessDenied
+		Events not covered: eAccessGranted, eResourceAccessGranted
+		Previous states: Init
+		Next states: Init
+
+Monitor: CredentialLifecycleSafety
+==================================
+Event coverage: 66.7%
+
+	State: Init
+		State event coverage: 66.7%
+		Events received: eAccountLocked, eCredentialRejected
+		Events not covered: eCredentialsAccepted
+		Previous states: Init
+		Next states: Init
+
+Monitor: RevocationSafety
+=========================
+Event coverage: 0.0%
+
+	State: Init is uncovered
+		Events not covered: eAccessGranted, eSessionCreated, eSessionRevoked
+
+StateMachine: SecurityGateway
+=============================
+Event coverage: 9.4%
+
+	State: Init
+		State has no expected events, so coverage is 100%
+		Next states: WaitingCredentials
+
+	State: WaitingCredentials
+		State event coverage: 37.5%
+		Events received: eRequestDatabaseResource, eSubmitInvalidCredentials, eSubmitValidCredentials
+		Events not covered: eRequestApplicationResource, eRevokeSession, eSessionEnded, eSubmitInvalidMFA, eSubmitValidMFA
+		Previous states: Init
+
+	State: WaitingMFA is uncovered
+		Events not covered: eRequestApplicationResource, eRequestDatabaseResource, eRevokeSession, eSessionEnded, eSubmitInvalidCredentials, eSubmitInvalidMFA, eSubmitValidCredentials, eSubmitValidMFA
+
+	State: Authenticated is uncovered
+		Events not covered: eRequestApplicationResource, eRequestDatabaseResource, eRevokeSession, eSessionEnded, eSubmitInvalidCredentials, eSubmitInvalidMFA, eSubmitValidCredentials, eSubmitValidMFA
+
+	State: Denied is uncovered
+		Events not covered: eRequestApplicationResource, eRequestDatabaseResource, eRevokeSession, eSessionEnded, eSubmitInvalidCredentials, eSubmitInvalidMFA, eSubmitValidCredentials, eSubmitValidMFA
+
+Monitor: SessionSafety
+======================
+Event coverage: 0.0%
+
+	State: Init is uncovered
+		Events not covered: eAccessGranted, eSessionCreated, eSessionRevoked
+
+StateMachine: TestAccountLockout
+================================
+Event coverage: 100.0%
+
+	State: Init
+		State has no expected events, so coverage is 100%
+		Events sent: eRequestDatabaseResource, eSubmitInvalidCredentials, eSubmitValidCredentials
+
